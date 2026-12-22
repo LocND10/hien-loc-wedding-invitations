@@ -420,6 +420,54 @@
     } catch (e) { }
   })();
 
+/*copy*/
+   document.getElementById('copy-stk').addEventListener('click', async function () {
+    const btn = this;
+    const stk = document.getElementById('so-tk').textContent.trim();
+    let ok = true;
+
+    try {
+      await navigator.clipboard.writeText(stk);
+    } catch (e) {
+      // Dự phòng khi không có HTTPS hoặc trình duyệt chặn clipboard
+      const input = document.createElement('textarea');
+      input.value = stk;
+      document.body.appendChild(input);
+      input.select();
+      ok = document.execCommand('copy');
+      input.remove();
+    }
+
+    btn.textContent = ok ? 'Đã chép ✓' : 'Chưa chép được';
+    setTimeout(() => btn.textContent = 'Sao chép', 2000);
+  });
+
+  /*tai file*/
+document.getElementById('tai-file').addEventListener('click', async function (e) {
+  e.preventDefault(); // không cho trình duyệt mở ảnh
+ 
+
+     try {
+    const res = await fetch("https://hien-loc-wedding-invitation.info/img/QR.jpg");
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const blob = await res.blob();
+
+    const blobUrl = URL.createObjectURL(
+      new Blob([blob], { type: 'application/octet-stream' })
+    );
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = 'QR.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+  } catch (err) {
+    console.warn('Không tải được ảnh QR:', err);
+    alert('Lỗi: ' + err.message);
+  }
+});
+
   /* ---------- Cẩm nang ---------- */
   // var dishesEl = $("dishes"), toc = $("toc");
   // DISHES.forEach(function (g) {
