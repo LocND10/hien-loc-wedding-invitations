@@ -35,6 +35,7 @@
   // thumbnail wed/<ten>t.jpg. Bố cục tự lặp: full-width, rồi cặp ảnh so le.
   var GAL = [
     ["ALB01.png", 480, 720], ["ALB02.png", 480, 720], ["ALB03.png", 480, 720],
+     ["ALB11.png", 480, 720], ["ALB12.png", 480, 720], ["ALB13.png", 480, 720],
     ["ALB05.png", 480, 720], ["ALB04.png", 480, 720], ["ALB06.png", 480, 720],
     ["ALB07.png", 480, 720], ["ALB08.png", 480, 720], ["ALB09.png", 480, 720],
     ["ALB10.JPG", 480, 720]
